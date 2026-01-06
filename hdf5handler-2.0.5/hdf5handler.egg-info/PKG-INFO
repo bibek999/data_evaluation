@@ -1,0 +1,23 @@
+Metadata-Version: 2.4
+Name: hdf5handler
+Version: 2.0.5
+Summary: hdf5-data-interface
+Author: IfW KB-H
+Requires-Dist: ifwAux
+Requires-Dist: tables
+Requires-Dist: importlib_resources
+Requires-Dist: pandas
+Dynamic: author
+Dynamic: description
+Dynamic: requires-dist
+Dynamic: summary
+
+package hdf5handler, version 1.0.1
+
+authors: Stefan Linn, Michael Schwienheer, Felix Koelzow
+affiliation: IfW - TU Darmstadt
+provides methods to create, append data or read data from hdf5-files.
+
+And more text for documentation 
+
+

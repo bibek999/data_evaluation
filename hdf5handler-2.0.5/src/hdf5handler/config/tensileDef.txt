@@ -1,0 +1,48 @@
+#
+# definition for tensile data in HDF5-container
+#
+# @author Stefan Linn
+#
+release = $VERSION
+
+#
+# first revision with additional columns from research project A323
+# second revision with mandatory columns
+
+table=tensile			# this is the name of the table in HDF5 container. Others who search data must know.
+title=tensile data set		# this is the title of the table in HDF5 container. Not required but may help the reader.
+location = /experiments         # this is the location of the table in HDF5 container. Others who search data must know
+primary_key = specimen
+
+column material_index=integer
+column heat = text16
+column specimen = text16
+column specimen_index = integer
+
+column lab = text24
+column specimen_no = text8
+column specimen_type = text8
+column gauge_diameter = float
+column gauge_length = float
+column gauge_length_elastic = float
+column l0_d0 = float
+column blank_removal = text16
+column depth = float
+column direction = text16
+column temperature = float
+column strain_rate = float
+column strain_rate_part_2 = float
+column rp_02 = float
+column rp_05 = float
+column rp_1 = float
+column rp_2 = float
+column rp_5 = float
+column rm = float
+column a5 = float
+column zu = float
+column zu_local = float
+column emod = float
+column rupture_type = text8
+column stress_exponent = float
+
+mandatory = specimen || heat, temperature, rm || rp_02 || rp_05 || rp_1 || rp_2 || rp_5

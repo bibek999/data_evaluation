@@ -1,0 +1,234 @@
+#
+# unit definition for HDF5-export
+#
+# syntax of each line:
+#
+# 	table		hdf5-tag	unit	si-unit		conversion
+#
+# si-unit and conversion factor only if unit itself is NOT si-unit or derived from si-unit
+#
+#
+# remark: degr. C --> write oC, which will be replaced by °C
+# remark: wt_% will be replaced by wt % 
+# remark: mum2 --> will be replaced by µm^2
+#
+# tags from genuine material data:
+#
+
+# table		hdf5-tag	unit	si-unit		conversion
+
+material:	weight_block	kg
+
+#
+# tags from tensile data from pedigree:
+#
+
+tensile:	gauge_diameter	mm	m		*1E-3		
+tensile:	temperature		oC	K	+273.15
+tensile:	strain_rate		%/min	1/s	/6000
+tensile:	strain_rate_part_2	%/min	1/s	/6000
+
+		
+tensile:	rm		MPa
+tensile:	emod		MPa
+tensile:	rp_02		MPa
+tensile:	rp_05		MPa
+tensile:	rp_1		MPa
+tensile:	rp_2		MPa
+tensile:	rp_5		MPa
+tensile:	a5		%	1		*1E-2
+tensile:	zu		%	1		*1E-2
+tensile:	z_local		%	1		*1E-2
+tensile:	gauge_length		mm	m	*1E-3
+tensile:	gauge_length_elastic	mm	m	*1E-3
+
+
+#
+# tags from tensile data from individual experiment:
+#
+
+
+tensile_experiment :	au		%	1	*1E-2
+tensile_experiment :	du 		mm	m	*1E-3
+						
+tensile_experiment :	emod		MPa
+tensile_experiment :	strain_rate 	%/min	1/s	/6000
+tensile_experiment :	strain_rate_part_2 	%/min	1/s	/6000
+tensile_experiment :	gauge_length		mm	m	*1E-3
+tensile_experiment :	gauge_length_elastic	mm	m	*1E-3
+tensile_experiment :	gauge_diameter	mm	m	*1E-3
+tensile_experiment :	rm		MPa
+			
+tensile_experiment :	rp02		MPa
+tensile_experiment :	rp05		MPa
+tensile_experiment :	rp1		MPa
+tensile_experiment :	temperature	oC	K	+273.15
+tensile_experiment :	zu		%	1	*1E-2
+
+
+#
+# tags from pedigree-related chemistry:
+#
+			
+chemical_analysis : 	Ag_content		wt_%
+chemical_analysis : 	Al_metal_content	wt_%
+chemical_analysis : 	Al_total_content	wt_%
+chemical_analysis : 	Al_unsol_content	wt_%
+chemical_analysis : 	B_content		wt_%
+chemical_analysis : 	Bi_content		wt_%
+chemical_analysis : 	C_content		wt_%
+chemical_analysis : 	Co_content		wt_%
+chemical_analysis : 	Cr_content		wt_%
+chemical_analysis : 	Cu_content		wt_%
+chemical_analysis : 	Fe_content		wt_%
+chemical_analysis : 	H_content		wt_%
+chemical_analysis : 	Hf_content		wt_%
+chemical_analysis : 	Mg_content		wt_%
+chemical_analysis : 	Mn_content		wt_%
+chemical_analysis : 	Mo_content		wt_%
+chemical_analysis : 	N_total_content		wt_%
+chemical_analysis : 	N_unsol_content		wt_%
+chemical_analysis : 	Nb_content		wt_%
+chemical_analysis : 	Ni_content		wt_%
+chemical_analysis : 	O_content		wt_%
+chemical_analysis : 	P_content		wt_%
+chemical_analysis : 	Pb_content		wt_%
+chemical_analysis : 	S_content		wt_%
+chemical_analysis : 	Sb_content		wt_%
+chemical_analysis : 	Si_content		wt_%
+chemical_analysis : 	Sn_content		wt_%
+chemical_analysis : 	Ta_contant		wt_%
+chemical_analysis : 	Ti_content		wt_%
+chemical_analysis : 	V_content		wt_%
+chemical_analysis : 	W_content		wt_%
+chemical_analysis : 	Zn_content		wt_%
+chemical_analysis : 	Zr_content		wt_%
+
+
+#
+# tags from heat treatment:
+#
+
+heat_treatment :	heat_rate		K/h	K/s	/3600
+heat_treatment :	cooling_rate		K/h	K/s	/3600
+heat_treatment :	temperature		oC	K	+273.15
+heat_treatment :	duration		h	s	*3600
+
+
+#
+# tags from several experimental data types for specimen:
+#
+
+
+specimen :	gauge_diameter		mm	m	*1E-3 
+specimen :	gauge_length		mm	m	*1E-3
+
+
+#
+# tags from specimentest for creep_rupture_data:
+#
+
+creep_rupture	:	au				%	1	*1E-2
+creep_rupture	:	creep_rupture_time		h	s	*3600
+creep_rupture	:	elapsed_time			h	s	*3600
+creep_rupture	:	initial_stress			MPa
+creep_rupture	:	plastic_extension_time_02	h	s	*3600
+creep_rupture	:	plastic_extension_time_05	h	s	*3600
+creep_rupture	:	plastic_extension_time_1	h	s	*3600
+creep_rupture	:	temperature			oC	K	+273.15
+creep_rupture	:	zu				%	1	*1E-2
+
+
+#
+# tags from specimentest for creep data:
+#
+creep_data :	testduration		h	s	*3600
+creep_data : plastic_extension		%	1	*1E-2
+
+
+#
+# tags from fatigue for lcf:
+#
+lcf : temperature		oC	K	+273.15
+lcf : temperature_min		oC	K	+273.15
+lcf : strain_rate		%/min	1/s	/6000	
+lcf : strain_1		%	1	*1E-2
+lcf : strain_2		%	1	*1E-2
+lcf : strain_3		%	1	*1E-2
+lcf : strain_4		%	1	*1E-2
+lcf : dwell_time_1		s
+lcf : dwell_time_2		s
+lcf : dwell_time_3		s
+lcf : dwell_time_4		s
+lcf : cycle_duration		s
+lcf : total_dwell_time	s
+lcf : strain_range		%	1	*1E-2					
+lcf : testduration		h	s	*3600
+
+
+
+#
+# tags for multiaxial loading (currently not in lambda)
+#
+
+multiaxial : temperature		oC	K	+273.15
+multiaxial : pressure			MPa
+multiaxial : axial_force		N
+multiaxial : elapsed_time		h	s	*3600
+multiaxial : creep_rupture_time		h	s	*3600
+multiaxial : strain_e1			%	1	*1E-2
+
+#
+# tags for operational data (currently not in lambda)
+#
+
+operational_data : operating_hours  	h	s	*3600
+operational_data : static_load		MPa
+
+
+#
+# tags for precipitation (currently not in lambda)
+#
+
+precipitation : M23C6_density 		1/mum^2		1/m^2		*1E12
+precipitation : MX_V(C,N)_density 	1/mum^2		1/m^2		*1E12
+precipitation : MX_Nb(C,N)_density  	1/mum^2		1/m^2		*1E12
+precipitation : Z_phase_density  	1/mum^2		1/m^2		*1E12
+precipitation : laves_phase_density  	1/mum^2		1/m^2		*1E12
+
+precipitation : M23C6_percentage_of_all_precipitation 		%	1	*1E-2
+precipitation : MX_V(C,N)_percentage_of_all_precipitation	%	1	*1E-2
+precipitation : MX_Nb(C,N)_percentage_of_all_precipitation	%	1	*1E-2
+precipitation : Z_phase_percentage_of_all_precipitation		%	1	*1E-2
+precipitation : laves_phase_percentage_of_all_precipitation	%	1	*1E-2
+
+precipitation : M23C6_surface_percentage	%	1	*1E-2
+precipitation : MX_V(C,N)_surface_percentage	%	1	*1E-2
+precipitation : MX_Nb(C,N)_surface_percentage	%	1	*1E-2
+precipitation : Z_phase_surface_percentage	%	1	*1E-2
+precipitation : laves_phase_surface_percentage	%	1	*1E-2
+
+precipitation : M23C6_stdev_surface_percentage		%	1	*1E-2
+precipitation : MX_V(C,N)_stdev_surface_percentage	%	1	*1E-2
+precipitation : MX_Nb(C,N)_stdev_surface_percentage	%	1	*1E-2
+precipitation : Z_phase_stdev_surface_percentage	%	1	*1E-2
+precipitation : laves_phase_stdev_surface_percentage	%	1	*1E-2
+
+precipitation : M23C6_size		nm	m	1E-9
+precipitation : MX_V(C,N)_size		nm	m	1E-9
+precipitation : MX_Nb(C,N)_size		nm	m	1E-9
+precipitation : Z_phase_size		nm	m	1E-9
+precipitation : laves_phase_size	nm	m	1E-9
+
+precipitation : M23C6_stdev_size	nm	m	1E-9
+precipitation : MX_V(C,N)_stdev_size	nm	m	1E-9
+precipitation : MX_Nb(C,N)_stdev_size	nm	m	1E-9
+precipitation : Z_phase_stdev_size	nm	m	1E-9
+precipitation : laves_phase_stdev_size	nm	m	1E-9
+
+tem_results : subgrain_size            nm      m       1E-9
+tem_results : subgrain_size_stdev      nm      m       1E-9
+
+tem_results : dislocation_density        1/m^2
+tem_results : dislocation_density_stdev  1/m^2
+

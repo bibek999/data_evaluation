@@ -1,0 +1,23 @@
+#
+# definition for meta data in HDF5-container
+#
+# @author Stefan Linn
+#
+#
+# the table holds the data which is necessary to document data source, acting person and date of compilation
+#
+
+release = $VERSION
+
+table  = source		# name of the table in container.
+title  = data source
+location = /source         # location of the table in HDF5 container
+
+column project = text256
+column supported_by = text16
+column identifier = text16
+column period = text32
+column authors = text64
+column title = text64
+column journal = text64
+column year = text16

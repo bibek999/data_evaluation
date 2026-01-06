@@ -1,0 +1,15 @@
+#
+# definition for arbitrary list entries in HDF5-container
+# 
+#
+# @author Stefan Linn
+#
+release = $VERSION
+
+table = arbitrary		    	# name of the table in container.
+title = arbitrary list info
+location = /arbitrary/arbitrary_data    # location of the table in HDF5 container
+
+column keyword = text32
+column value = text32
+

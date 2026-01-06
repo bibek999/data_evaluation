@@ -1,0 +1,24 @@
+#
+# definition for silhoutte from 3D-scan of specimens in HDF5-container
+# 
+#
+# @author Stefan Linn
+#
+release = $VERSION
+
+table = scan3d_silhouette	    	# name of the table in container.
+title = 3D-Scan silhouette
+location = /scan3d/   			# location of the table in HDF5 container
+
+column scan3d_image_index = integer	# during processing files from scanner: sequential number of image (e.g. 0..35)
+					# final index is assigned by database lambda
+
+#
+# unit for x any y-values: "1" (pixel coordinates)
+
+column x_pixels = integer		# axis-position, x = 0 at specimen tip (ruptured surface)
+column y_upper_pixels = integer		# radius in positive y - direction in pixels
+column y_lower_pixels = integer		# radius in negative y - direction in pixels
+
+
+mandatory = scan3d_image_index, x_pixels, y_upper_pixels, y_lower_pixels

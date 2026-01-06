@@ -1,0 +1,3 @@
+   temperature  initial_stress  elapsed_time  creep_rupture_time  specimen_is_broken
+1        600.0           100.6       33072.0                 NaN               False
+3        600.0           125.0       40407.0                 NaN               False

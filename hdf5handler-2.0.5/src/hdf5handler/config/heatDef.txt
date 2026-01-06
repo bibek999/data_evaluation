@@ -1,0 +1,44 @@
+#
+# definition for heat data in HDF5-container
+#
+# @author Stefan Linn
+#
+#
+# the table holds only the data which is necessary to identify a specific heat no pedigree information
+#
+table = heat		# name of the table in container.
+title = list of heats
+location =/material	# location of the table in HDF5 container
+primary_key = mat_id1   # primary key for search
+
+release = $VERSION
+
+#
+# first revision with additional columns from research project A323
+#
+
+column material_index = integer
+column source_index= integer
+column mat_id1=text8
+column mat_id2=text8
+column heat=text16
+column eccc=text8
+column matclass=text8
+column matname=text32
+column foundry=text32
+column cast_no=text8
+column lot_no=text16
+column primary_melt=text16
+column desoxidation=text32
+column secondary_melt=text32
+column casting_method=text32
+column weight=text16
+column weight_secondary_melt=text16
+column weight_block=text16
+column date_primary_cast=text32
+column date_secondary_cast=text32
+column deliverable=text32
+column dimension=text32
+column method=text32
+column manufacturer=text32
+column date=text32

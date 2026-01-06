@@ -1,0 +1,17 @@
+#
+# definition for (arbitrary) coefficients in HDF5-container
+# 
+#
+# @author Stefan Linn
+#
+release = $VERSION
+
+table = coefficients		    	# name of the table in container.
+title = coefficients of (arbitrary) parametrized models
+location = /calculation/coefficients    # location of the table in HDF5 container
+
+column dataset_id = text32
+column coeff_name = text32
+column coeff_value = double		# numerical value
+column keyword = text32			# some text
+

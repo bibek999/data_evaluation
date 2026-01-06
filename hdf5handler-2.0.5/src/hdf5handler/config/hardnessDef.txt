@@ -1,0 +1,29 @@
+#
+# definition for hardness data in HDF5-container
+#
+# @author Stefan Linn
+#
+#
+# the table holds the data which is necessary to document data source, acting person and date of compilation
+#
+
+release = $VERSION
+
+table = hardness      # name of the table in container.
+title = hardness measurement
+location = /material              # location of the table in HDF5 container
+
+#
+# note: values may be related either to heat or to specimen
+# parent_type holds this information
+
+column parent_type = text16
+column parent_index = integer
+column material_state = text16 # virgin or ex-service
+
+column method = text16
+column position = text16
+column force = float
+column size_of_indenter = float
+column hardness = float
+

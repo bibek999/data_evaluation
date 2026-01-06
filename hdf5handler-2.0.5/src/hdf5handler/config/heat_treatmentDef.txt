@@ -1,0 +1,24 @@
+#
+# definition for heat treatment data in HDF5-container
+#
+# @author Stefan Linn
+#
+#
+#
+
+release = $VERSION
+
+table = heat_treatment		      # name of the table in container.
+title = heat treatment
+location = /material    # location of the table in HDF5 container
+
+column parent_index = integer
+column parent_type = text16
+column laboratory = text24
+column stage_no = integer
+column step = text16		# austenitize, quench, temper etc.
+column heat_rate = text16	# text more convenient than numeric, e.g. 12K/min
+column temperature = float
+column duration = float
+column cooling_medium = text16
+column cooling_rate = text16	# as with heat_reate

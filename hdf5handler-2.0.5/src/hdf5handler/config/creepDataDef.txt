@@ -1,0 +1,23 @@
+
+# definition for creep data in HDF5-container *** research project A323
+
+# @author Stefan Linn
+
+# standard (German: "Norm"), where applicable
+# --> standard is here to be understood as the "source" for the column names
+
+standard = ISO 204:2018(E)
+
+# release no of (this) data type definition file
+
+release = $VERSION
+
+table = creep_data			
+title = creep data set		
+location = /experiments	
+
+column specimen_index = integer
+column equipment_type = text8		# epm or vpm etc.
+column plastic_extension = float 	# permanent strain
+column testduration = float		# correspoding time (measurement time)
+

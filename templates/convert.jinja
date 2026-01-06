@@ -1,0 +1,206 @@
+
+{% extends "base.jinja" %}
+
+{% block content %}
+
+<div class="container-fluid vh-100 p-0 d-flex flex-column">
+<div class="row m-3 flex-grow-1 overflow-auto">
+    <div class="col-8">
+        <h1>Probenverzeichnis</h1>
+        {% include 'probe_table.jinja' %}
+    </div>
+    <div class="col-4" style="border-left: 1px solid #dee2e6;">
+        <h1>Konvertieren</h1>
+        <p>Hier können Sie Proben zu HDF5 Containern konvertieren. Bitte wählen Sie eine Probe aus der Liste aus und geben Sie die gewünschten Parameter ein. Klicken Sie dann auf "Konvertieren".</p>
+        
+        <div id="probe-wrapper" class="position-relative">
+            <canvas id="canvas" width="300" height="300"></canvas>
+            <div id="line1" class="probe-line gauge-selection"></div>
+            <div id="line2" class="probe-line gauge-selection"></div>
+        </div>
+
+        <button class="btn btn-primary btn-sm" id="button-convert" style="display:none;">Konvertieren</button>
+
+        <div class="gauge-selection">
+            <span>Markieren Sie einen geraden Probenabschnitt. Beispiel: </span>
+            <div class="info-container">
+            <span class="info-icon">ℹ️</span>
+            <div class="hover-image">
+                <img src="sample.webp" alt="Info" />
+            </div>
+            </div>
+            <br/>
+            <button class="btn btn-primary btn-sm" id="button-continue">Weiter</button>
+            <button class="btn btn-primary btn-sm" id="button-cancel">Abbrechen</button>
+        </div>
+
+    </div>
+</div>
+{% include 'status_log.jinja' %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let gauge_queue = [];
+let gauge_sections = [];
+
+
+function showProbeImage(src) {
+    let img = new Image();
+    img.onload = function() {
+        let canvas = $("#canvas")[0];
+        let ctx = canvas.getContext("2d");
+        canvas.width = img.width;
+        canvas.height = img.height;
+        ctx.drawImage(img, 0, 0);
+    }
+    img.src = src
+}
+
+function onProbeSelected(probe) {
+    // get thumbnail of the probe
+    showProbeImage("/thumbnail/" + probe.Layer_Folders[0])
+    $(".gauge-selection").hide();
+
+    // show convert button
+    if (probe.Hdf_Container === "") {
+        $("#button-convert").show();
+    } else {
+        $("#button-convert").hide();
+    }
+}
+
+
+function onConvertClicked() {
+    // validate all inputs in the row
+    let row = $("tr.selected");
+    let inputs = $('#probe-table').DataTable().row(row).node().querySelectorAll('input');
+    let valid = true;
+    inputs.forEach(input => {
+        if (!validateInput(input, input.dataset.format)) {
+            valid = false;
+        }
+    });
+    // validate select
+    let selects = $('#probe-table').DataTable().row(row).node().querySelectorAll('select');
+    selects.forEach(select => {
+        if (select.value === "") {
+            valid = false;
+            select.classList.add('is-invalid');
+        } else {
+            select.classList.remove('is-invalid');
+        }
+    });
+    if (!valid) {
+        log("Bitte alle Eingaben überprüfen.");
+        return;
+    }
+    let probe = $('#probe-table').DataTable().row(row).data();
+
+    let layerFolders = probe.Layer_Folders
+    console.log(layerFolders)
+
+    // clear queue
+    gaugeSelectionClear();
+    // continue with gauge selection
+    $("#button-convert").hide();
+    for (let i = 0; i < layerFolders.length; i++)
+        gauge_queue.push(layerFolders[i]);
+    nextGaugeSelection();
+}
+
+
+function startConvert(probe) {
+    $.ajax({
+        url: '/convert/probe',
+        type: 'POST',
+        data: JSON.stringify(probe),
+        contentType: 'application/json',
+        success: function(response) {
+            
+        },
+        error: function(xhr, status, error) {
+            log(error);
+        }
+    });
+}
+
+function nextGaugeSelection() {
+    // disable pointer events for the probe table until gauge selection is done
+    $("#probe-table").addClass("disabled-table");
+    // check if there are more layers
+    if (gauge_queue.length > 0) {
+        $(".gauge-selection").show();
+        // get next layer
+        let layer = gauge_queue.shift();
+        // get thumbnail of the layer
+        showProbeImage("/thumbnail/" + layer);
+    } else {
+        $(".gauge-selection").hide();
+        // start conversion
+        let probe = $('#probe-table').DataTable().row(".selected").data();
+        probe["Gauge_Sections"] = gauge_sections;
+        startConvert(probe);
+        // enable pointer events for the probe table
+        gaugeSelectionClear();
+    }
+}
+
+function onGaugeButtonClick() {
+
+    // check if line1 and line2 are set
+    let line1 = document.getElementById("line1");
+    let line2 = document.getElementById("line2");
+    if (line1.style.left === "" || line2.style.left === "") {
+        log("Bitte wählen Sie einen geraden Probenabschnitt aus.");
+        return;
+    }
+    console.log($('#canvas').width())
+    let left1 = $('#canvas').width() - parseInt(line1.style.left);
+    let left2 = $('#canvas').width() - parseInt(line2.style.left);
+    gauge_sections.push([left1, left2]);
+    
+    nextGaugeSelection();
+}
+
+function gaugeSelectionClear() {
+    // clear queue
+    gauge_queue = [];
+    gauge_sections = [];
+    // enable pointer events for the probe table
+    $("#probe-table").removeClass("disabled-table");
+    $(".gauge-selection").hide();
+}
+
+
+function updateLinePosition(lineId) {
+    return function(event) {
+        // check if pointer is down
+        if (event.buttons === 0) {
+            return;
+        }
+        let canvas = $("#canvas")[0];
+        const rect = canvas.getBoundingClientRect();
+        const mouseX = event.clientX - rect.left;
+        $('#' + lineId)[0].style.left = mouseX + 'px';
+    }
+}
+
+window.addEventListener('DOMContentLoaded', function() {
+    
+    $("#probe-wrapper").on("pointerdown", updateLinePosition("line1"));
+    $("#probe-wrapper").on("pointermove", updateLinePosition("line2"));
+    $("#probe-wrapper").on("pointerup", updateLinePosition("line2"));
+    $("#button-continue").on("click", onGaugeButtonClick);
+    $("#button-cancel").on("click", gaugeSelectionClear);
+    $("#button-convert").on("click", onConvertClicked);
+    $("#probe-table").on("probeselected", function(event, probe) {
+        onProbeSelected(probe);
+    });
+
+    $("#probe-table").DataTable().order([7, 'asc']).draw();
+
+});
+</script>
+{% endblock %}

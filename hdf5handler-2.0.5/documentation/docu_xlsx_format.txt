@@ -1,0 +1,53 @@
+# if the excel file contains only one sheet, it is assumed that this specific
+# sheet contains creep rupture data
+
+#
+# valid sheet names for creep rupture data are sheet1, tabelle1, creep_rupture
+# valid sheet name for tensile data are: tensile or wzv
+#
+# upper/lower case and inner and outer white space is ignored 
+#
+
+
+# data table must contain a header
+# thesaurus provides some flexibility for column names
+# e.g. cree_rupture_time is used in hdf5-container and in pandas data frame, while tfail, tbroken, rupture time, time to rupture, t_fail, creep rupture time or creep_rupture_time may be used in xlsx-sheet
+# 
+
+
+# beyond recognized columns, xlsx-sheet may contain any other columns with arbitrary content and arbitrary header. Those columns are ignored
+
+#### creep rupture: ####
+
+heat = heat; cast; melt;
+specimen = specimen; testpiece
+temperature = temperature; temp
+initial_stress = stress; initial_stress # one entry on the right hand sind is mandatory even if it is no "real" alternatives
+plastic_extension_time_02 = tts_02; time_to_strain 0.2; time_to_strain 0,2; 0.2; 0,2; 0.2% strain; 0,2% strain
+plastic_extension_time_05 = tts_05; time_to_strain 0.5; time_to_strain 0,5; 0.5; 0,5; 0.5% strain; 0,5% strain
+plastic_extension_time_1 = tts_1; time_to_strain 1.0; time_to_strain 1,0; 1.0; 1,0; 1.0% strain; 1,0% strain
+elapsed_time = tunbroken; test duration; testduration; elapsed_time; elapsed time
+test_status = test status # for compatibility only
+creep_rupture_time = tfail; tbroken; rupture time; time to rupture; t_fail; creep rupture time; creep_rupture_time
+au = au
+zu = zu
+
+
+
+#### tensile: ####
+
+heat = heat; cast; melt;
+specimen = specimen; testpiece
+test_status = test status; status
+temperature = temperature; temp
+emod = emod; youngs modulus;
+rp_02 = r_0.2; r_0,2; rp02
+rp_05 = r_0.5; r_0,5; rp05
+rp_1 = r_1; r_1.0; r_1,0; rp1
+rm = r_m; rm; uts
+au = au
+zu = zu
+strain_rate = e_1; dedt_1; dedt; strain_rate; strain rate # for compatibility only: strain rate in phase 1 of experiment
+strain_rate_part2 = e_2; dedt_2;      # for compatibility only: strain rate in phase 2 of experiment
+
+

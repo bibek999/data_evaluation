@@ -1,0 +1,20 @@
+#
+# definition for documents in HDF5-container
+#
+# @author Stefan Linn
+#
+#
+
+release = $VERSION
+
+table = documents 			    	# the table register does hold a directory of all images with meta data but not the image data itself
+title = documents
+location = /documents            	# this is the location of the table in HDF5 container. Others who search data must know
+
+column parent_id = integer		# id of parent object, whatsoever, the document is linked to (not mandatory)
+column parent_type = text16		# type of the object, whatseover
+column filename = text40		# the original name of the document
+column filename_hash = text40	# the hashed name of the document file
+column description = text64     # content of the document in a few words, e.g intermediate report, final report
+
+

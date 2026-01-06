@@ -1,0 +1,27 @@
+#
+# definition for image data in HDF5-container
+#
+# @author Stefan Linn
+#
+#
+
+release = $VERSION
+
+table = images 			    	# the table register does hold a directory of all images with meta data but not the image data itself
+title = image data set
+location = /material   	            	# this is the location of the table in HDF5 container. Others who search data must know
+
+column parent_id = integer		# id of parent object, heat or specimen, the image belongs to
+column parent = text32			# name of the object to which the image belongs
+column parent_type = text16		# type of the object, heat or specimen)
+column filename = text40		# the original name of the image file
+column filename_hash = text40	# the original name of the image file
+
+
+# not mandatory, but helpful info on micrographs:
+#
+
+column magnification = text16	# e. g. "500 : 1"
+column preparation  = text64	# e. g. etching agent "MoAcid" or "VA-Pickle"
+column description = text128	# a brief description of the image, features of the microstructure etc
+

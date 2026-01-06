@@ -1,0 +1,109 @@
+<div id="status-console">
+    <div id="console-resizer"></div>
+    <div id="console-header">Status Log</div>
+
+    <div id="progress-template" hidden>
+        <div class="progress">
+            <div class="progress-bar" style="width: 0%"></div>
+        </div>
+    </div>
+
+    <div id="console-content">
+    </div>
+</div>
+
+
+
+<script>
+    const resizer = document.getElementById('console-resizer');
+    const consoleEl = document.getElementById('status-console');
+
+    let isResizing = false;
+    let startY;
+    let startHeight;
+
+    resizer.addEventListener('mousedown', function (e) {
+        isResizing = true;
+        startY = e.clientY;
+        startHeight = consoleEl.offsetHeight;
+
+        document.body.style.cursor = 'ns-resize';
+        document.body.style.userSelect = 'none';
+    });
+
+    document.addEventListener('mousemove', function (e) {
+        if (!isResizing) return;
+
+        const dy = startY - e.clientY;
+        const newHeight = Math.max(100, startHeight + dy);
+        consoleEl.style.height = newHeight + 'px';
+    });
+
+    document.addEventListener('mouseup', function () {
+        isResizing = false;
+        document.body.style.cursor = '';
+        document.body.style.userSelect = '';
+    });
+
+
+    window.addEventListener('DOMContentLoaded', function() {
+        // generate random user id cookie
+        window.session_id = Math.random().toString(36).substring(2, 15)
+        document.cookie = `session_id=${session_id}; path=/`;
+        // connect web socket
+        initWs();
+    });
+
+    function initWs() {
+        let ws = new WebSocket("ws://" + window.location.hostname + ":5001/?session_id=" + window.session_id);
+        ws.onopen = function() {
+            console.log("WebSocket opened");
+        }
+        ws.onmessage = function(event) {
+            let message = JSON.parse(event.data);
+            printMessage(message);
+        };
+        ws.onclose = function() {
+            // reconnect
+            console.log("WebSocket closed, reconnecting...");
+            setTimeout(initWs, 1000);
+        }
+    }
+
+    function log(message) {
+        let p = document.createElement("div");
+        p.innerHTML = message;
+        document.getElementById("console-content").append(p);
+        p.scrollIntoView({ behavior: "smooth", block: "end" });
+    }
+
+    function printMessage(message) {
+        if ("info" in message) {
+            log(message.info.text);
+        }
+        if ("progress" in message) {
+            let progress_id = message.progress.text.hashCode();
+            if ($('#' + progress_id).length === 0) {
+                let progress = $('#progress-template').clone().prop('id', progress_id).prop('hidden', false)[0];
+                progress.innerHTML = message.progress.text + progress.innerHTML;
+                document.getElementById("console-content").append(progress);
+                progress.scrollIntoView({ behavior: "smooth", block: "end" });
+            }
+            $('#' + progress_id).find(".progress-bar").width((message.progress.value / message.progress.max * 100) + "%");
+            if (message.progress.value === message.progress.max)
+                $('#' + progress_id).attr("id", "");
+        }
+    }
+    
+    String.prototype.hashCode = function () {
+        var hash = 0,
+            i, chr;
+        if (this.length === 0) return hash;
+        for (i = 0; i < this.length; i++) {
+            chr = this.charCodeAt(i);
+            hash = ((hash << 5) - hash) + chr;
+            hash |= 0; // Convert to 32bit integer
+        }
+        return hash;
+    }
+</script>

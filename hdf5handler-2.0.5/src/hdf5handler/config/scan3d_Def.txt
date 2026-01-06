@@ -1,0 +1,25 @@
+#
+# definition for scan3d entries in HDF5-container
+# 
+#
+# @author Stefan Linn
+#
+release = $VERSION
+
+table = scan3d		    		# name of the table in container.
+title = 3D-Scan of specimen
+location = /scan3d/    			# location of the table in HDF5 container
+
+column specimen = text32
+column specimen_index = integer
+column specimen_type = text16		# round, flat
+column specimen_status = text16		# broken or unbroken
+column specimen_marker = text32         # ceramic indent, ridge, indentation, something else (or none)
+column section	= text32		# which half of specimen? lower, upper, total (if unbroken)
+
+column person = text32			#
+column date = text16			# date (or date + timestamp) 2024-02-12 09:33:30+0100
+column testduration = float		# testduration = 0 for "new specimen"
+column comment	= text128
+
+mandatory = specimen, specimen_type, specimen_status, specimen_marker, section, date, testduration

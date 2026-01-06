@@ -1,0 +1,55 @@
+#
+# definition for calculation results in HDF5-container
+#
+#
+# @author Stefan Linn
+#
+release = $VERSION
+
+table = calculation		 # name of the table in container.
+title = calculation results and meta data
+location = /calculation/results    # location of the table in HDF5 container
+
+column date = text16
+column author = text16
+
+column stan_version_major = integer
+column stan_version_minor = integer
+column stan_version_patch = integer
+column model = text32
+column start_datetime = text32
+column method = text32
+column num_samples = integer
+column num_warmup = integer
+column save_warmup = integer
+column thin = integer
+column engaged = integer
+column gamma = float
+column delta = float
+column kappa = float
+column t0 = integer
+column init_buffer = integer
+column term_buffer = integer
+column window = integer
+column algorithm = text32
+column engine = text32
+column max_depth = integer
+column metric = text32
+column metric_file = text32
+column stepsize = integer
+column stepsize_jitter = integer
+column num_chains = integer
+column data_file = text256
+column init = integer
+column seed = integer
+column diagnostic_file = text32
+column refresh = integer
+column sig_figs = integer
+column profile_file = text32
+column num_threads = integer
+column stanc_version = text32
+column stancflags = text32
+column column_names_raw = text256
+column column_names = text256
+column draws_warmup = integer
+column draws_sampling = integer

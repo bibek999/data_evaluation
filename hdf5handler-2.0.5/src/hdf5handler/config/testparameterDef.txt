@@ -1,0 +1,25 @@
+#
+# definition for meta data in HDF5-container
+#
+# @author Stefan Linn
+#
+#
+# the table holds the data which is necessary to document data source, acting person and date of compilation
+#
+
+release = $VERSION
+
+
+table  = testparameter		      # name of the table in container.
+title  = testparameter
+location = /experiments    # location of the table in HDF5 container
+
+column material_index = integer
+column specimen_index = integer
+column laboratory = text24
+column start_date = text16
+column end_date = text16
+column equipment = text24
+column extensometer = text24
+column extensometer_reference_length = float
+column thermolement = text16

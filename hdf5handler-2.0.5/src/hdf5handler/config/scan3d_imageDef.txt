@@ -1,0 +1,21 @@
+#
+# definition for scan3d-images in HDF5-container
+# 
+#
+# @author Stefan Linn
+#
+release = $VERSION
+
+table = scan3d_image	    		# name of the table in container.
+title = 3D-Scan images
+location = /scan3d/   			# location of the table in HDF5 container
+
+column specimen = text32
+column specimen_index = integer
+column section = text32			# which half of specimen? lower, upper, total (if unbroken)
+column rotation_angle = float
+
+column filename = text40		# the original name of the image file
+column filename_hash = text40		# hashed file name (assigned by hdf5-handler)
+
+mandatory = specimen, section, filename, filename_hash

@@ -1,0 +1,31 @@
+#
+# thesaurus for creep_rupture data
+#
+# @author Stefan Linn
+#
+#
+# note: parser ignores cases, use of lower cases recommended
+#
+# target names according to ISO 204:2018(E)
+#
+
+
+#
+# syntax target_key = alternative1; ..., alternative n (semicolon separated list)
+# leading and trailing spaces are disregarded, internal spaces, e. g. in "rupture time", are kept
+#
+
+heat = heat; cast; melt; mid
+specimen = specimen; testpiece; sid
+temperature = temperature; temp; t
+initial_stress = stress; initial_stress; s # one entry on the right hand sind is mandatory even if it is no "real" alternatives
+plastic_extension_time_02 = plastic_extension_time_02; tts_02; time_to_strain 0.2; time_to_strain 0,2; 0.2; 0,2; 0.2% strain; 0,2% strain; tt02
+plastic_extension_time_05 = plastic_extension_time_05; tts_05; time_to_strain 0.5; time_to_strain 0,5; 0.5; 0,5; 0.5% strain; 0,5% strain; tt05
+plastic_extension_time_1 = plastic_extension_time_1; tts_1; time_to_strain 1.0; time_to_strain 1,0; 1.0; 1,0; 1.0% strain; 1,0% strain; tt1
+stress_uts_ratio = stress_uts_ratio; stress devided by uts; s/uts; rau
+elapsed_time = tunbroken; test duration; testduration; elapsed_time; elapsed time; un
+test_status = test status # for compatibility only
+creep_rupture_time = tfail; tbroken; rupture time; time to rupture; t_fail; creep rupture time; creep_rupture_time; tu
+au = au
+zu = zu; ra
+

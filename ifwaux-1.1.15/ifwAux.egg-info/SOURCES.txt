@@ -1,0 +1,12 @@
+.gitignore
+MANIFEST.in
+README.txt
+dir_and_doc.py
+setup.py
+ifwAux.egg-info/PKG-INFO
+ifwAux.egg-info/SOURCES.txt
+ifwAux.egg-info/dependency_links.txt
+ifwAux.egg-info/top_level.txt
+src/.gitkeep
+src/Auxiliary.py
+src/_version.py

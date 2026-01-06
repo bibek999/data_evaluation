@@ -1,0 +1,5 @@
+data_path = ""
+output_path = ""
+SAVE_INTERMEDIATE = False
+THUMBNAIL_W, THUMBNAIL_H = 400, 600
+LAYER_MINIMUM_OVERLAP = 400

@@ -1,0 +1,24 @@
+#
+# definition for meta data in HDF5-container
+#
+# @author Stefan Linn
+#
+#
+# the table holds the data which is necessary to document data source, acting person and date of compilation
+#
+
+release = $VERSION
+
+table = operational_data      # name of the table in container.
+title = operational data
+location = /experiments    # location of the table in HDF5 container
+
+column material_index = integer
+
+column operating_hours = integer
+column static_load = float
+column no_load_cycles = integer
+column cold_starts = integer
+column warm_starts = integer
+column hot_starts = integer
+

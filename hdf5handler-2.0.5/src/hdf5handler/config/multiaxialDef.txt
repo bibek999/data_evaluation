@@ -1,0 +1,26 @@
+
+# definition for creep_rupture data in HDF5-container *** research project A323
+
+# @author Stefan Linn
+
+# standard (German: "Norm"), where applicable
+# --> standard is here to be understood as the "source" for the column names
+
+standard = ISO 204:2018(E)
+
+# release no of (this) data type definition file
+
+release = $VERSION
+
+table = multiaxial			
+title = multiaxial creep load		
+location = /experiments	
+
+column specimen_index = integer
+column specimen_status = text16
+column temperature = float
+column pressure = float			
+column axial_force = float
+column elapsed_time = float		# unbroken specimen ("right censored data")
+column creep_rupture_time = float	# broken (or ruptured) specimen
+column strain_e1 = float

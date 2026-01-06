@@ -1,0 +1,22 @@
+#
+# definition for scan3d_marker in HDF5-container
+# 
+#
+# @author Arne Rak
+#
+release = $VERSION
+
+table = scan3d_marker	    	# name of the table in container.
+title = 3D-Scan markers
+location = /scan3d/   			# location of the table in HDF5 container
+
+column specimen = text32
+column specimen_index = integer
+column specimen_marker = text32     # Keramik, Messschneide, Eindruck, Sonstiges
+column section = text32             # which half of specimen? lower, upper
+column x = float
+column y = float
+
+column rotation_angle = float
+
+mandatory = specimen, section, x, y, rotation_angle

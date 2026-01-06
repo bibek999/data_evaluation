@@ -1,0 +1,45 @@
+
+# definition for fatigue data in HDF5-container *** research project A323
+
+# @author Stefan Linn
+
+# standard (German: "Norm"), where applicable
+# --> standard is here to be understood as the "source" for the column names
+
+standard = ISO 12106
+
+# release no of (this) data type definition file
+
+release = $VERSION
+
+table = fatigue		
+title = fatigue data set		
+location = /experiments	
+
+column specimen_index = integer
+column specimen = text32
+column specimen_type = text16
+column heat = text16
+column specimen_status = text16
+column notched = boolean
+column temperature = float
+column temperature_min = float
+column strain_range = float
+column strain_rate = float
+column experimental_type = text16
+column r_ratio = float
+column strain_1 = float
+column strain_2 = float
+column strain_3 = float
+column strain_4 = float
+column dwell_time_1 = float
+column dwell_time_2 = float
+column dwell_time_3 = float
+column dwell_time_4 = float
+column total_dwell_time = float
+column cycle_duration = float
+column ni_1  = integer
+column ni_15 = integer
+column ni_5  = integer
+column ni_10 = integer
+

@@ -1,0 +1,35 @@
+<div class="sidebar flex-shrink-0 p-3">
+    <a href="/" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto link-dark text-decoration-none">
+      {# <svg class="bi me-2" width="40" height="32"><use xlink:href="#bootstrap"></use></svg> #}
+      <span class="fs-4">Rofdep</span>
+    </a>
+    <hr>
+    <ul class="nav nav-pills flex-column mb-auto">
+      <li class="nav-item">
+        <a href="{{ url_for('page_scan') }}" class="nav-link {{ 'active' if active_page == 'scan' else 'link-dark' }}">
+          {# <svg class="bi me-2" width="16" height="16"><use xlink:href="#home"></use></svg> #}
+          Scanner
+        </a>
+      </li>
+      <li>
+        <a href="{{ url_for('page_marker') }}" class="nav-link {{ 'active' if active_page == 'marker' else 'link-dark' }}">
+          Markeranalyse
+        </a>
+      </li>
+      <li>
+        <a href="{{ url_for('page_reassemble') }}" class="nav-link {{ 'active' if active_page == 'reassemble' else 'link-dark' }}">
+          Bruchkantenanalyse
+        </a>
+      </li>
+      <li>
+        <a href="{{ url_for('page_mesh') }}" class="nav-link {{ 'active' if active_page == 'mesh' else 'link-dark' }}">
+          3D Rekonstruktion
+        </a>
+      </li>
+      <li>
+        <a href="{{ url_for('page_convert') }}" class="nav-link {{ 'active' if active_page == 'convert' else 'link-dark' }}">
+          HDF5 Konvertierung
+        </a>
+      </li>
+    </ul>
+</div>

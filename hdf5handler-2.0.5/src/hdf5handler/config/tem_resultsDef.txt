@@ -1,0 +1,30 @@
+#
+# definition for results from TEM analysis in HDF5-container
+#
+# @author Stefan Linn
+#
+#
+#
+
+release = $VERSION
+
+table = tem_results		      	# name of the table in container.
+title = results from TEM analysis
+location = /material    		# location of the table in HDF5 container
+
+column parent_index = integer
+column parent_type = text32
+column material_state = text16
+
+column subgrain_size = double
+column subgrain_size_stdev = double
+
+column dislocation_density = double
+column dislocation_density_stdev = double
+
+column preparation_foil = text32
+column preparation_replica = text32
+column subgrain_magnification = integer
+column subgrain_no_features = integer
+column replica_magnification = integer
+column replica_no_features = integer

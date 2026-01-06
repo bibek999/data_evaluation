@@ -1,0 +1,48 @@
+#
+# definition for meta data in HDF5-container
+#
+# @author Stefan Linn
+#
+#
+# the table holds the data which is necessary to document data source, acting person and date of compilation
+#
+table = chemical_analysis		      # name of the table in container.
+title = chemical analysis
+location = /material                          # location of the table in HDF5 container
+release = $VERSION
+
+column material_index = integer
+column laboratory = text16
+column analysis_type = text16
+column C_content = float
+column Si_content = float
+column Mn_content = float
+column P_content = float
+column Si_content = float
+column Al_total_content = float
+column Al_met_content = float
+column Al_unsol_content = float
+column N_total_content = float
+column N_sol_content = float
+column N_unsol_content = float
+column B_content = float
+column Cr_content = float
+column Co_content = float
+column Cu_content = float
+column Mo_content = float
+column Nb_content = float
+column Ni_content = float
+column Ta_content = float
+column Ti_content = float
+column W_content = float
+column V_content = float
+column Ag_content = float
+column Bi_content = float
+column Fe_content = float
+column O_content = float
+column Pb_content = float
+column Sb_content = float
+column Sn_content = float
+column Zn_content = float
+column Zr_content = float
+

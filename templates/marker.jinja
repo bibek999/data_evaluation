@@ -1,0 +1,271 @@
+
+{% extends "base.jinja" %}
+
+
+{% block content %}
+
+<div class="container-fluid vh-100 p-0 d-flex flex-column">
+<div class="row m-3 flex-grow-1 overflow-auto">
+    <div class="col-8">
+        <h1>Probenverzeichnis</h1>
+        {% include 'probe_table.jinja' %}
+    </div>
+    <div class="col-4" style="border-left: 1px solid #dee2e6;">
+        <h1>Markeranalyse</h1>
+        <p>Die Markeranalyse identifiziert Keramikmarker/Messschneiden in einer Bildserie und extrahiert deren Positionen.</p>
+        
+        <div style="position:relative;">
+            <div id="marker" class="marker" style="position:absolute; top:0px; left:0px; width:100%; height:1px; background-color:rgba(255, 0, 0, 0.5); display:none;"></div>
+            <div id="box" class="probe-rect"></div>
+            <img id="probe-img" draggable="false" style="user-select: none; " /> <br/>
+        </div>
+        <button class="btn btn-primary btn-sm" id="button-analyse" style="display:none;" onclick="onAnalyseClick()">Analyse</button>
+        <input type="range" min="0" max="35" id="marker-slider" value="0" style="width: 100%;"/>
+        
+        <button class="btn btn-primary btn-sm" id="button-manual" style="display:none;" onclick="onManualClick()">Manuelle Markerauswahl</button>
+
+        <div class="marker-selection">
+            <span>Wählen Sie eine Ansicht aus, welche auf die Markierung ausgerichtet ist. Wählen Sie dann den Markierungsbereich aus. Beispiel: </span>
+            <div class="info-container">
+            <span class="info-icon">ℹ️</span>
+            <div class="hover-image">
+                <img src="marker_sample.webp" alt="Info" />
+            </div>
+            </div>
+            <br/>
+            <button class="btn btn-primary btn-sm" id="button-continue" onclick="onMarkerRegionSelected()">Weiter</button>
+            <button class="btn btn-primary btn-sm" id="button-cancel" onclick="onCancel()">Abbrechen</button>
+        </div>
+
+    </div>
+</div>
+{% include 'status_log.jinja' %}
+</div>
+{% endblock %}
+
+
+{% block scripts %}
+<script>
+
+
+
+function getThumbnailFromMarkerMetadata(probe) {
+    let idx = $("#marker-slider").val();
+    let path = "/thumbnail/" + probe.Folder;
+    if (probe.Markers.length > 0) {
+        path += "?rot=" + probe.Markers[idx].rot + "&section=" + probe.Markers[idx].section;
+    }
+    else {
+        path += "?idx=" + idx;
+    }
+
+    fetch(path)
+        .then(response => {
+            const originalWidth = response.headers.get('X-Original-Width');
+            const originalHeight = response.headers.get('X-Original-Height');
+            const thumbnailWidth = response.headers.get('X-Thumbnail-Width');
+            const thumbnailHeight = response.headers.get('X-Thumbnail-Height');
+            
+            const factor = thumbnailHeight / originalHeight;
+            // set marker position
+            let marker = $("#marker");
+            if (probe.Markers.length > 0) {
+                // set marker position
+                marker.css("width", thumbnailWidth + "px");
+                marker.css("top", probe.Markers[idx].y * factor - 0.5 + "px");
+                marker.show();
+            }
+            else {
+                marker.hide();
+            }
+
+
+            return response.blob(); // Handle the image as a blob
+        })
+        .then(blob => {
+            const url = URL.createObjectURL(blob);
+            $("#probe-img").attr("src", url);
+        })
+        .catch(error => {
+            console.error('There was a problem fetching the thumbnail:', error);
+        });
+}
+
+function onProbeSelected(probe) {
+
+    let path = "/thumbnail/" + probe.Folder;
+
+    if (probe.Markers.length > 0) {
+        // set max value of slider to number of markers
+        $("#marker-slider").attr("max", probe.Markers.length - 1);
+        // set current marker index to 0
+        $("#marker-slider").val(0);
+    }
+    else {
+        // set max value of slider to number of images
+        $("#marker-slider").attr("max", 35);
+        // set current marker index to 0
+        $("#marker-slider").val(0);
+    }
+
+    getThumbnailFromMarkerMetadata(probe);
+
+    // analysis is only available on conversion for now
+    // $("#button-analyse").show();
+    $('#button-manual').show();
+    $('.marker-selection').hide();
+    $("#box").hide();
+
+    $("#marker-slider").off("change");
+    $("#marker-slider").on("change", function() {
+        onMarkerSlider();
+    });
+}
+
+function onMarkerSlider() {
+    let probe = $("#probe-table").DataTable().row(".selected").data();
+    getThumbnailFromMarkerMetadata(probe);
+}
+
+function onSelectionSlider() {
+    let probe = $("#probe-table").DataTable().row(".selected").data();
+    let idx = $("#marker-slider").val();
+    let path = "/thumbnail/" + probe.Folder + "?idx=" + idx;
+    $("#probe-img").attr("src", path);
+}
+
+function onAnalyseClick() {
+    let probe = $("#probe-table").DataTable().row(".selected").data();
+    if (probe) {
+        $.ajax({
+            url: "/marker/analysis",
+            type: "POST",
+            data: JSON.stringify(probe),
+            contentType: "application/json",
+            success: function(response) {
+            },
+            error: function(xhr, status, error) {
+                log(error);
+            }
+        });
+    }
+}
+
+function onManualClick() {
+    $('.marker-selection').show();
+    $("#marker").hide();
+    $('#button-manual').hide();
+    $('#box').show();
+
+    // set max value of slider to number of images
+    $("#marker-slider").attr("max", 35);
+    // set current marker index to 0
+    $("#marker-slider").val(0);
+    
+    onSelectionSlider();
+
+    // delete marker-slider input event
+    $("#marker-slider").off("change")
+    $("#marker-slider").on("change", function() {
+        onSelectionSlider();
+    });
+
+}
+
+function onMarkerRegionSelected() {
+    let probe = $("#probe-table").DataTable().row(".selected").data();
+    let box = $("#box");
+    let img = $("#probe-img");
+    let offset = img.offset();
+    let x = parseInt(box.css("left"));
+    let y = parseInt(box.css("top"));
+    let width = parseInt(box.css("width"));
+    let height = parseInt(box.css("height"));
+    let idx = parseInt($("#marker-slider").val());
+    
+    probe["Marker_Region"] = {
+        "x": x / img.width(),
+        "y": y / img.height(),
+        "w": width / img.width(),
+        "h": height / img.height(),
+        "idx": idx
+    };
+
+    // sanity check (has user selected a region?)
+    if (width < 10 || height < 10) {
+        log("Bitte wählen Sie einen Bereich aus.");
+        return;
+    }
+
+
+    fetch("/marker/region", 
+        {
+            method: "POST",
+            body: JSON.stringify(probe),
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        })
+        .then(response => {
+            return response.blob(); // Handle the image as a blob
+        })
+        .then(blob => {
+            const url = URL.createObjectURL(blob);
+            $("#probe-img").attr("src", url);
+        })
+        .catch(error => {
+            console.error('There was a problem fetching the thumbnail:', error);
+        });
+}
+
+function onCancel() {
+    let probe = $("#probe-table").DataTable().row(".selected").data();
+    onProbeSelected(probe);
+}
+
+function updateBoxPosition(event) {
+    // check if pointer is down
+    if (event.buttons === 0) {
+        return;
+    }
+    let box = $("#box");
+    let img = $("#probe-img");
+    let offset = img.offset();
+    let x = event.clientX - offset.left;
+    let y = event.clientY - offset.top;
+    box.css("left", x + "px");
+    box.css("top", y + "px");
+    box.css("width", "0px");
+    box.css("height", "0px");
+}
+
+function updateBoxSize(event) {
+    // check if pointer is down
+    if (event.buttons === 0) {
+        return;
+    }
+    let box = $("#box");
+    let img = $("#probe-img");
+    let offset = img.offset();
+    let x = event.clientX - offset.left;
+    let y = event.clientY - offset.top;
+    let width = Math.abs(x - parseInt(box.css("left")));
+    let height = Math.abs(y - parseInt(box.css("top")));
+    box.css("width", width + "px");
+    box.css("height", height + "px");
+}
+
+window.addEventListener('DOMContentLoaded', function() {
+    
+    $("#probe-table").on("probeselected", function(event, probe) {
+        onProbeSelected(probe);
+    });
+    
+    $("#probe-img").on("pointerdown", updateBoxPosition);
+    $("#probe-img").on("pointermove", updateBoxSize);
+    $("#probe-img").on("pointerup", updateBoxSize);
+
+});
+
+</script>
+{% endblock %}

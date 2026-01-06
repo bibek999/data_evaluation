@@ -1,0 +1,69 @@
+
+# definition for creep_rupture data in HDF5-container
+
+# @author Stefan Linn
+
+# general remark: # ("hash mark") defines comment, empty lines are ignored anyhow
+# note: parser ignores cases, use of lower cases recommended
+# arbitrary order of lines in file
+ 
+# the minimum length of table name and column names is 2 characters
+
+# allowed keywords:
+
+# table, title, location, primary_key, column, release, standard, mandatory
+
+# the usage of invalid keywod will cause the program to raise an exception with file name and incomprehensible entry
+
+
+
+# standard (German: "Norm"), where applicable
+# --> standard is here to be understood as the "source" for the column names
+
+standard = ISO 204:2018(E)
+
+# release no of (this) data type definition file
+
+release = $VERSION # with mandatory columns
+
+#
+# first revision: include data
+#
+
+table = creep_rupture			# this is the name of the table in HDF5 container. Others who search data must know.
+title = creep rupture data set		# this is the title of the table in HDF5 container. Not required but may help the reader.
+location = /experiments        		# this is the location of the table in HDF5 container.
+primary_key = specimen			# not mandatory
+
+
+column heat = text16			# text16 is a text column with max 16 characters
+column lab = text24
+column specimen = text32
+column specimen_index = integer		# required for relations (specimen_index is e.g. filled with index from lambda)
+column specimen_status = text16
+column temperature = float		# "float" is a 32-bit floating point value, alternatively "double" is used for a 64-bit float 
+column initial_stress = double
+
+column stress_uts_ratio = double         # quotient of initial_stress and temperature-dependent ultimate tensile strength uts
+                                        # stress_uts_ratio is required for a WILSHIRE assessment 
+                                        # if no appropriate tensile data set is available
+
+column plastic_extension_time_02=double	# time to 0.2% permanent strain
+column plastic_extension_time_05=double	# time to 0.5% permanent strain
+column plastic_extension_time_1=double	# time to 1.0% permanent strain
+column elapsed_time = double		# unbroken specimen ("right censored data")
+column creep_rupture_time = double	# broken (or ruptured) specimen
+column specimen_is_broken = boolean     # flag
+column notched = boolean
+column alternating_creep = boolean
+column au=double			# rupture elongation
+column zu=double			# constriction
+column uniform_elongation = double	# German: "Gleichmaßdehnung"
+
+
+
+
+#
+# a valid data record must at least comprise temperature, initial_stress and one or more "times" ( "||" indicates "or" )
+
+mandatory = specimen || heat, temperature, initial_stress, elapsed_time || creep_rupture_time || plastic_extension_time_02 || plastic_extension_time_05  || plastic_extension_time_1

@@ -1,0 +1,47 @@
+#
+# definition for meta data in HDF5-container
+#
+# @author Stefan Linn
+#
+
+
+release = $VERSION
+
+
+table  = testresults		      # name of the table in container.
+title  = test results
+location = /experiments    # location of the table in HDF5 container
+
+column material_index = integer
+column specimen_status = text16
+column rupture_position = text16
+column rupture_type = text16
+
+column acc_plastic_strain = float
+column sed_elastic = float
+column sed_plastic = float
+column sed_total = float
+column n_ni_ratio = float
+column t_tu_ratio = float
+column damage_sara = float
+column damage_kora = float
+
+column test_duration = float
+column rupture_elongation = float
+column constriction = float
+column uniform_elongation = float
+column creep_strain_rate = float
+
+column lcf_d_ni5 = integer
+column lcf_d_n_total = integer
+
+column lcf_dh_ni5 = integer
+column lcf_dh_n_total = integer
+
+column lcf_b_ni5 = integer
+column lcf_b_n_total = integer
+
+column constriction_1 = float
+column multiax_test_duration = float
+column multiax_strain = float
+

@@ -1,0 +1,14 @@
+Metadata-Version: 2.4
+Name: ifwAux
+Version: 1.1.15
+Summary: miscellaneous auxiliary functions
+Author: IfW KB-H
+Dynamic: author
+Dynamic: description
+Dynamic: summary
+
+package ifw_aux
+
+author: Stefan Linn
+affiliation: IfW - TU Darmstadt
+provides miscellaneous auxiliary functions

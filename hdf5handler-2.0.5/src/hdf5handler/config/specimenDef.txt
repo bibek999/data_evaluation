@@ -1,0 +1,35 @@
+#
+# definition for specimen in HDF5-container
+#
+# "specimen" here does not comprise any results but only the identifier
+#
+# @author Stefan Linn
+#
+# 
+
+release = $VERSION
+
+#
+# first revision with additional columns from research project A323
+
+
+#
+# the table holds the data which is necessary reference a specific specimen within the container
+#
+table = specimen		 # name of the table in container.
+title = specimen	
+location = /experiments	
+
+primary_key = specimen  # primary key for search
+
+column specimen = text32
+column material_index = integer
+column specimen_index = integer
+column experiment_type = text16	 # creep_rupture, tensile, creep etc.
+column specimen_type = text32
+column specimen_shape = text32
+column notched = boolean
+column notchfactor = float
+column gauge_diameter = float
+column gauge_length = float
+

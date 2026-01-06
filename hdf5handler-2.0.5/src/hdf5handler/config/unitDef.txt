@@ -1,0 +1,24 @@
+#
+# definition for units in HDF5-container
+#
+# @author Stefan Linn
+#
+#
+# the table holds the data for specific units
+#
+
+release = $VERSION
+
+table = units		                # name of the table in container.
+title = units
+location= /units		            # location of the table in HDF5 container
+
+column parent_data_type = text32	    # e.g. creep_rupture or tensile
+column key = text32		            # e.g. stress, temperature or time
+column unit = text16		        # °C, MPa, µm, nm, h, %
+
+# remark:
+# % (percentage) is a valid auxiliary unit
+
+column si_unit = text16		        # m, kg, s, K
+column conversion = text16	        # calculation rule to obtain unit_SI from deployed unit e. g. +273.15, *1E6

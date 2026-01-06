@@ -1,0 +1,25 @@
+
+# definition for metallographic preparation ("micrograph") in HDF5-container *** research project A323
+
+# @author Stefan Linn
+
+
+# release no of (this) data type definition file
+
+release = $VERSION
+
+table = metallographic_preparation
+title = metallographic preparation	
+location = /material
+
+column met_prep_name = text32
+column parent_index = integer
+column parent_type = text32		# distinguish between different types of specimen, e.g. creep, fatigue etc
+column material_index = integer
+column material_state = text32		# virgin or ex-service
+column heat = text16
+column unstressed = boolean 		# preparation removed from position with no or low mechanical loading, e. g. specimen head
+column preparation = text64	        # info on removal, etching etc.
+column orientation = text32		# orientation with respect to component, e. g. "radial"
+column description = text128            # some comments on visible features etc.
+

@@ -1,0 +1,18 @@
+#
+# definition for image data in HDF5-container
+#
+# @author Stefan Linn
+#
+#
+
+release = $VERSION
+
+table = registry 			            # the table holds information on binary files
+title = binaries
+location = /binaries			        # this is the location of the table in HDF5 container.
+
+column filename = text128		        # the original name of the image file
+column filename_hash = text40		    # the name of the table with the image data
+column filesize = integer               # file size in bytes
+column created_by = text40              # person, author etc. who did the upload
+column date = text16				    # YYYY-MM-DD HH:mm

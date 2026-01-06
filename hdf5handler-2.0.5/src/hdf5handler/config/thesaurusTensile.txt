@@ -1,0 +1,28 @@
+#
+# thesaurus for creep_rupture data
+#
+# @author Stefan Linn
+#
+#
+# note: parser ignores cases, use of lower cases recommended
+#
+
+#
+# syntax target_key = alternative1; ..., alternatives (semicolon separated list, "comma" not suitable because appears in header for decimals with German locals)
+# leading and trailing spaces are disregarded, internal spaces, e. g. in "rupture time", are kept
+#
+
+heat = heat; cast; melt; mid
+specimen = specimen; testpiece; sid
+test_status = test status; status
+temperature = temperature; temp; t
+emod = emod; youngs modulus; e
+rp_02 = r_0.2; r_0,2; rp02;
+rp_05 = r_0.5; r_0,5; rp05
+rp_1 = r_1; r_1.0; r_1,0; rp1
+rm = r_m; rm; uts
+au = au; a
+zu = zu; ra
+strain_rate = e_1; dedt_1; dedt; strain_rate; strain rate # for compatibility only: strain rate in phase 1 of experiment
+strain_rate_part2 = e_2; dedt_2;      # for compatibility only: strain rate in phase 2 of experiment
+

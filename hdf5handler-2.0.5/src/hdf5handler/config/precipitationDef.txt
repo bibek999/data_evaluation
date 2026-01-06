@@ -1,0 +1,68 @@
+#
+# definition for meta data in HDF5-container
+#
+# @author Stefan Linn
+#
+#
+#
+release = $VERSION
+
+table = precipitation		      # name of the table in container.
+title = precipitation
+location = /material    # location of the table in HDF5 container
+
+column parent_index = integer
+column parent_type = text32
+column material_state = text16
+
+column M23C6_quantity = integer
+column MX_V(C,N)_quantity = integer
+column MX_Nb(C,N)_quantity = integer
+column Z_phase_quantity = integer
+column laves_phase_quantity = integer
+column M23C6_density = double
+column MX_V(C,N)_density = double
+column MX_Nb(C,N)_density = double
+column Z_phase_density = double
+column laves_phase_density = double
+
+column M23C6_quantity_per_area = double
+column M23C6_percentage_of_all_precipitation = double
+column M23C6_surface_percentage = double
+column M23C6_stdev_surface_percentage = double
+column M23C6_size = double
+column M23C6_stdev_size = double
+column M23C6_min_max = text16
+
+column MX_V(C,N)_quantity_per_area = double
+column MX_V(C,N)_percentage_of_all_precipitation = double
+column MX_V(C,N)_surface_percentage = double
+column MX_V(C,N)_stdev_surface_percentage = double
+column MX_V(C,N)_size = double
+column MX_V(C,N)_stdev_size = double
+column MX_V(C,N)_min_max = text16
+
+column MX_Nb(C,N)_quantity_per_area = double
+column MX_Nb(C,N)_percentage_of_all_precipitation = double
+column MX_Nb(C,N)_surface_percentage = double
+column MX_Nb(C,N)_stdev_surface_percentage = double
+column MX_Nb(C,N)_size = double
+column MX_Nb(C,N)_stdev_size = double
+column MX_Nb(C,N)_min_max = text16
+
+column Z_phase_quantity_per_area = double
+column Z_phase_percentage_of_all_precipitation = double
+column Z_phase_surface_percentage = double
+column Z_phase_stdev_surface_percentage = double
+column Z_phase_size = double
+column Z_phase_stdev_size = double
+column Z_phase_min_max = text16
+
+column laves_phase_quantity_per_area = double
+column laves_phase_percentage_of_all_precipitation = double
+column laves_phase_surface_percentage = double
+column laves_phase_stdev_surface_percentage = double
+column laves_phase_size = double
+column laves_phase_stdev_size = double
+column laves_phase_min_max = text16
+

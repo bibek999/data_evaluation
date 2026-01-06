@@ -1,0 +1,23 @@
+
+# definition for hysteresis loops of lcf experiments in HDF5-container
+
+# @author Stefan Linn
+
+# standard (German: "Norm"), where applicable
+# --> standard is here to be understood as the "source" for the column names
+
+standard = ISO 12106
+
+# release no of (this) data type definition file
+
+release = $VERSION
+
+table = fatigue_loop_data
+title = fatigue hysteresis loop data
+location = /experiments
+
+column specimen_index = integer
+column cycle_no       = integer
+column cycle_time     = float
+column strain         = float
+column stress         = float

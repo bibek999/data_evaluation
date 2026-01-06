@@ -1,0 +1,199 @@
+
+<table id="probe-table" class="display" style="width:100%">
+</table>
+
+
+{%block scripts %}
+
+<script>
+
+function dataTableInputRenderWithFormat(format, width) {
+    return function (data, type, row, meta) {
+        if (type === 'display') {
+            const value = data || '';
+            return `
+                <input 
+                    type="text" 
+                    class="form-control form-control-sm"
+                    value="${value}" 
+                    
+                    oninput="validateInput(this, this.dataset.format)"
+                    onblur="updateCellData(this)"
+                    data-format="${format}"
+                    data-row="${meta.row}"
+                    data-col="${meta.col}"
+                />
+            `;
+        }
+        return data;
+    };
+}
+
+function validateInput(input, pattern) {
+    const regex = new RegExp(pattern);
+    input.classList.remove('is-invalid');
+    if (regex.test(input.value)) {
+        return true;
+    } else {
+        input.classList.add('is-invalid');
+        return false;
+    }
+}
+
+function updateCellData(input) {
+    const row = input.dataset.row;
+    const col = input.dataset.col;
+    const value = input.value;
+    // Update the DataTable with the new value
+    let cell = $('#probe-table').DataTable().cell(row, col);
+    cell.data(value);
+    // check if text input and validate
+    if (input.tagName === 'INPUT' && input.type === 'text') {
+        validateInput(cell.node().querySelector('input'), input.dataset.format);
+    }
+}
+
+window.addEventListener('DOMContentLoaded', function() {
+    let data = {{ probe_list | tojson }};
+    console.log(data);
+    let table = $('#probe-table').DataTable({
+        data: data,
+        columns: [
+            { 
+                title: "Specimen", 
+                data: 'Specimen',
+                {% if active_page == 'convert' %}
+                render: dataTableInputRenderWithFormat("^[a-zA-Z0-9\\-\\._]+$", '16ch')
+                {% endif %}
+            },
+            { 
+                title: "Type", 
+                data: 'Specimen_Type',
+                {% if active_page == 'convert' %}
+                render: function(data, type, row, meta) {
+                    if (type === 'display') {
+                        return `
+                        <select 
+                            class="form-select form-select-sm"
+                            onchange="updateCellData(this)"
+                            data-row="${meta.row}"
+                            data-col="${meta.col}"
+                            >
+                            <option disabled selected value style="display:none;"> -- Auswählen -- </option>
+                            <option value="round" ${data === 'round' ? 'selected' : ''}>round</option>
+                            <option value="flat" ${data === 'flat' ? 'selected' : ''}>flat</option>
+                        </select>
+                        `;
+                    }
+                    return data;
+                } 
+                {% endif %}
+            },
+            { 
+                title: "Marker", 
+                data: 'Specimen_Marker',
+                {% if active_page == 'convert' %}
+                render: function(data, type, row, meta) {
+                    if (type === 'display') {
+                        return `
+                        <select 
+                            class="form-select form-select-sm"
+                            onchange="updateCellData(this)"
+                            data-row="${meta.row}"
+                            data-col="${meta.col}"
+                            >
+                            <option disabled selected value style="display:none;"> -- Auswählen -- </option>
+                            <option value="Keramik" ${data === 'Keramik' ? 'selected' : ''}>Keramik</option>
+                            <option value="Messschneide" ${data === 'Messschneide' ? 'selected' : ''}>Messschneide</option>
+                            <option value="Eindruck" ${data === 'Eindruck' ? 'selected' : ''}>Eindruck</option>
+                            <option value="Sonstiges" ${data === 'Sonstiges' ? 'selected' : ''}>Sonstiges</option>
+                        </select>
+                        `;
+                    }
+                    return data;
+                } 
+                {% endif %}
+            },
+            { 
+                title: "Status", 
+                data: 'Specimen_Status' 
+            },
+            { 
+                title: "Person", 
+                data: 'Person',
+                {% if active_page == 'convert' %}
+                // only letters and spaces
+                render: dataTableInputRenderWithFormat("^[a-zA-ZäöüßÄÖÜ\\- ]+$")
+                {% endif %}
+            },
+            {
+                title: "Datum", 
+                data: 'Date',
+                {% if active_page == 'convert' %}
+                // YYYY-MM-DD or YYYY-MM-DD HH:MM
+                render: dataTableInputRenderWithFormat("^\\d{4}-\\d{2}-\\d{2}( \\d{2}:\\d{2})?$", '16ch')
+                {% endif %}
+            },
+            { 
+                title: "Laufzeit", 
+                data: 'Test_Duration',
+                {% if active_page == 'convert' %}
+                // integer or float
+                render: dataTableInputRenderWithFormat("^\\d+(\\.\\d+)?$", '12ch')
+                {% endif %}
+            },
+            {% if active_page == 'convert' %}
+            { 
+                title: "Layers", 
+                data: 'Num_Layers' 
+            },
+            {% endif %}
+            {% if active_page == 'marker' %}
+            { 
+                title: "Markers", 
+                data: 'Markers', 
+                render: function(data, type, row, meta) {
+                    if (type === 'display')
+                        return data.length;
+                    return data;
+                }
+            },
+            {% endif %}
+            { 
+                title: "HDF5", 
+                data: 'Hdf_Container',
+                render: function(data, type, row, meta) {
+                    if (type === 'display') {
+                        if (data !== "")
+                            return '✅';
+                        else
+                            return `❌`;
+                        }
+                    return data;
+                }
+            },
+        ]
+    });
+    table.on('click', 'tbody tr', (e) => {
+        let classList = e.currentTarget.classList;
+    
+        if (classList.contains('selected')) {
+            //if (e.target.tagName !== 'BUTTON' && e.target.tagName !== 'INPUT' && e.target.tagName !== 'SELECT')
+            //    classList.remove('selected');
+        }
+        else {
+            table.rows('.selected').nodes().each((row) => row.classList.remove('selected'));
+            classList.add('selected');
+            // emit row-selected event 
+            $("#probe-table").trigger("probeselected", [table.row(e.currentTarget).data()]);
+        }
+    });
+});
+
+</script>
+
+<script src="jquery-3.7.1.min.js"></script>
+<script src="dataTables.min.js"></script>
+
+{% endblock %}
+
